@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter's Destiny | Supernatural</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --bg: #06151d;
+  --panel: #102934;
+  --blue: #70c9e9;
+  --light: #c9f0ff;
+  --muted: #7797a4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Vazirmatn', sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #163c4b 0%, transparent 60%),
+    linear-gradient(135deg, #06151d, #0b202c, #06121c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 35px 15px;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.symbol {
+  position: fixed;
+  color: #6cb9d1;
+  opacity: .13;
+  font-size: 30px;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.s1 {top: 12%; left: 8%;}
+.s2 {top: 75%; left: 12%; animation-delay: 2s;}
+.s3 {top: 18%; right: 8%; animation-delay: 3s;}
+.s4 {top: 80%; right: 10%; animation-delay: 1s;}
+.s5 {top: 45%; left: 3%; animation-delay: 4s;}
+
+@keyframes float {
+  0%,100% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-25px) rotate(20deg);}
+}
+
+.container {
+  width: min(100%, 570px);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.top-icon {
+  font-size: 40px;
+  color: var(--blue);
+  text-shadow: 0 0 25px #36b5ec;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(29px, 7vw, 43px);
+  letter-spacing: 3px;
+  margin: 0;
+  color: #d6f2ff;
+  text-shadow: 0 0 22px #43a6d0;
+}
+
+.subtitle {
+  color: #8caeba;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin: 12px 0 28px;
+  direction: ltr;
+}
+
+.card {
+  background: linear-gradient(145deg, #153542eF, #0b1e29f5);
+  border: 1px solid #5b9db45c;
+  border-radius: 24px;
+  padding: 30px 25px;
+  box-shadow: 0 15px 60px #0008, inset 0 0 35px #5dbce30b;
+  backdrop-filter: blur(15px);
+}
+
+.label {
+  color: #c4e7f3;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.input-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  background: #071923;
+  border: 1px solid #426e7d;
+  border-radius: 13px;
+  padding: 17px 18px;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+  transition: .3s;
+}
+
+input:focus {
+  border-color: #73d5f5;
+  box-shadow: 0 0 20px #48bde533;
+}
+
+input::placeholder { color: #66818c; }
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #276d8a, #55a9c8, #347c9d);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 5px 25px #3199bd44;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #43b9e777;
+}
+
+.note {
+  color: #7799a5;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.result {
+  display: none;
+  margin-top: 25px;
+  animation: appear .8s ease forwards;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(25px) scale(.96);}
+  to {opacity: 1; transform: translateY(0) scale(1);}
+}
+
+.result-title {
+  color: #9eddf4;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.result-card {
+  border: 1px solid #6cbad05c;
+  background: #071923;
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: 0 0 30px #3ca4d22b;
+}
+
+.result-card img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  filter: saturate(.8);
+}
+
+.result-info {
+  padding: 20px;
+}
+
+.result-info h2 {
+  color: #d5f3ff;
+  font-size: 29px;
+  margin: 0 0 5px;
+}
+
+.result-info .english {
+  color: #70bad5;
+  letter-spacing: 3px;
+  font-size: 12px;
+  direction: ltr;
+}
+
+.description {
+  color: #a4c1cb;
+  font-size: 13px;
+  margin-top: 16px;
+  line-height: 2;
+}
+
+.heart {
+  font-size: 26px;
+  margin: 12px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {transform: scale(1.3); filter: drop-shadow(0 0 10px #6bd7ff);}
+}
+
+.again {
+  color: #9fd8eb;
+  background: transparent;
+  border: 1px solid #497d91;
+  padding: 12px 24px;
+  border-radius: 12px;
+  margin-top: 18px;
+  transition: .3s;
+}
+
+.again:hover {background: #163c4b;}
+
+.footer {
+  margin-top: 25px;
+  color: #567583;
+  font-size: 10px;
+  letter-spacing: 2px;
+  direction: ltr;
+}
+
+@media(max-width:450px) {
+  .card {padding: 24px 17px;}
+  .result-card img {height: 250px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="symbol s1">✧</div>
+<div class="symbol s2">☽</div>
+<div class="symbol s3">✦</div>
+<div class="symbol s4">⌖</div>
+<div class="symbol s5">⛧</div>
+
+<main class="container">
+
+  <div class="top-icon">✧</div>
+
+  <h1>HUNTER'S DESTINY</h1>
+  <div class="subtitle">SUPERNATURAL UNIVERSE</div>
+
+  <section class="card">
+
+    <div class="label">
+      ✦ نامت را وارد کن تا سرنوشتت آشکار شود ✦
+    </div>
+
+    <div class="input-wrap">
+      <input
+        id="name"
+        type="text"
+        placeholder="اسمت چیه؟"
+        autocomplete="off"
+        maxlength="40"
+      >
+    </div>
+
+    <button class="main-btn" onclick="reveal()">
+      ✧ کشف سرنوشت من ✧
+    </button>
+
+    <div class="note">
+      بعضی سرنوشت‌ها از قبل در دفتر شکارچیان نوشته شده‌اند...
+    </div>
+
+    <div class="result" id="result">
+
+      <div class="result-title">
+        YOUR DESTINY HAS BEEN REVEALED
+      </div>
+
+      <div class="result-card">
+        <img id="photo" src="" alt="Supernatural character">
+
+        <div class="result-info">
+          <div style="color:#75c5e3;font-size:12px">
+            ✦ همسر آینده تو ✦
+          </div>
+
+          <h2 id="character"></h2>
+          <div class="english" id="english"></div>
+
+          <div class="heart">♡</div>
+
+          <div class="description" id="description"></div>
+        </div>
+      </div>
+
+      <button class="again" onclick="resetPage()">
+        ↻ امتحان دوباره
+      </button>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+    THE WINCHESTERS ARE WAITING FOR YOU
+  </div>
+
+</main>
+
+<script>
+
+// Character images from Wikimedia Commons
+const characters = {
+  dean: {
+    name: "دین وینچستر",
+    english: "DEAN WINCHESTER",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Jensen_Ackles.jpg",
+    description: "سرنوشتت به شکارچی‌ای گره خورده که با لبخند، شوخی و ایمپالای عزیزش وارد زندگی‌ات می‌شود. آماده‌ی ماجراجویی باش!",
+    alt: "Jensen Ackles"
+  },
+
+  sam: {
+    name: "سم وینچستر",
+    english: "SAM WINCHESTER",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Jared_Padalecki.jpg",
+    description: "سرنوشتت به شکارچی‌ای گره خورده که باهوش، وفادار و همیشه آماده‌ی نجات دنیاست. احتمالاً کتاب‌های زیادی هم در انتظارت هستند!",
+    alt: "Jared Padalecki"
+  }
+};
+
+function normalizeName(value) {
+  return value.trim()
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/\s+/g, "")
+    .toLowerCase();
+}
+
+function reveal() {
+  const input = document.getElementById("name");
+  const name = normalizeName(input.value);
+
+  if (!name) {
+    input.focus();
+    input.placeholder = "اول اسمت رو وارد کن!";
+    return;
+  }
+
+  let person;
+
+  if (name === "نگار" || name === "negar") {
+    person = characters.dean;
+  }
+  else if (name === "بهار" || name === "bahar") {
+    person = characters.sam;
+  }
+  else {
+    person = {
+      name: "پرونده پیدا نشد!",
+      english: "UNKNOWN DESTINY",
+      photo: "",
+      description: "هنوز اطلاعاتی از سرنوشت تو در بایگانی مردان نامه ثبت نشده! شاید باید از کستیل کمک بگیری...",
+      alt: ""
+    };
+  }
+
+  const result = document.getElementById("result");
+  const photo = document.getElementById("photo");
+
+  document.getElementById("character").textContent = person.name;
+  document.getElementById("english").textContent = person.english;
+  document.getElementById("description").textContent = person.description;
+
+  if (person.photo) {
+    photo.style.display = "block";
+    photo.src = person.photo;
+    photo.alt = person.alt;
+  } else {
+    photo.style.display = "none";
+    photo.removeAttribute("src");
+  }
+
+  result.style.display = "block";
+  result.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function resetPage() {
+  document.getElementById("name").value = "";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("name").focus();
+}
+
+document.getElementById("name").addEventListener("keydown", e => {
+  if (e.key === "Enter") reveal();
+});
+
+// Floating supernatural particles
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  stars = Array.from({length:100}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + .4,
+    speed: Math.random() * .5 + .1,
+    alpha: Math.random()
+  }));
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  stars.forEach(star => {
+    star.y -= star.speed;
+    star.alpha += (Math.random() - .5) * .04;
+
+    if(star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(115,205,240,${Math.max(.1,Math.min(1,star.alpha))})`;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#48b9e9";
+    ctx.fill();
+  });
+
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize",resize);
+resize();
+animate();
+
+</script>
+
+</body>
+</html>
